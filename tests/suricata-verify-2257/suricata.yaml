@@ -1,0 +1,30 @@
+%YAML 1.1
+---
+stats:
+  enabled: yes
+  interval: 1
+unix-command:
+  enabled: no
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      buffer-size: 0
+      types:
+        - alert:
+            packet: yes
+        - drop:
+            flows: all
+            alerts: yes
+        - stats:
+            totals: yes
+            threads: no
+logging:
+  default-log-level: debug
+  default-log-format: "%T|%n|%M"
+  outputs:
+    - console:
+        enabled: yes
+    - file:
+        enabled: no

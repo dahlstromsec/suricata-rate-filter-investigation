@@ -1,0 +1,30 @@
+--- a/src/detect-engine-threshold.c
++++ b/src/detect-engine-threshold.c
+@@ -84,6 +84,7 @@
+ 
+     SCTime_t tv_timeout;    /**< Timeout for new_action (for rate_filter)
+                                  its not "seconds", that define the time interval */
++    uint32_t rate_timeout;  /**< Retain active rate_filter state during cleanup. */
+     uint32_t seconds;       /**< Event seconds */
+     uint32_t current_count; /**< Var for count control */
+ 
+@@ -182,6 +183,11 @@
+ static bool ThresholdEntryExpire(void *data, const SCTime_t ts)
+ {
+     const ThresholdEntry *e = data;
++    if (SCTIME_CMP_NEQ(e->tv_timeout, SCTIME_INITIALIZER) &&
++            (SCTIME_CMP_LT(ts, e->tv_timeout) ||
++                    (SCTIME_SECS(ts) - SCTIME_SECS(e->tv_timeout)) <= e->rate_timeout)) {
++        return false;
++    }
+     const SCTime_t entry = SCTIME_ADD_SECS(e->tv1, e->seconds);
+     if (SCTIME_CMP_GT(ts, entry)) {
+         return true;
+@@ -674,6 +680,7 @@
+     te->key[TRACK] = td->track;
+     te->key[TENANT] = tenant_id;
+ 
++    te->rate_timeout = td->type == TYPE_RATE ? td->timeout : 0;
+     te->seconds = td->seconds;
+     te->current_count = 1;
+ 

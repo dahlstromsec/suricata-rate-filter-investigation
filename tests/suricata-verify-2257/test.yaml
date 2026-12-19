@@ -1,0 +1,47 @@
+requires:
+  version: 8.0.6
+  os: linux
+  features:
+    - DEBUG
+  command:
+    - python3
+
+command: python3 "${TEST_DIR}/drive.py" "${SRCDIR}/src/suricata" "${OUTPUT_DIR}"
+
+checks:
+  - shell:
+      args: python3 "${TEST_DIR}/drive.py" --check .
+  - filter:
+      count: 13
+      match:
+        event_type: alert
+        alert.signature_id: 1000004
+  - filter:
+      count: 10
+      match:
+        event_type: alert
+        alert.signature_id: 1000004
+        alert.action: allowed
+  - filter:
+      count: 3
+      match:
+        event_type: alert
+        alert.signature_id: 1000004
+        alert.action: blocked
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        src_port: 41013
+        alert.signature_id: 1000004
+        alert.action: blocked
+  - filter:
+      count: 3
+      match:
+        event_type: drop
+        drop.reason: threshold detection_filter
+  - filter:
+      count: 0
+      match:
+        event_type: drop
+        drop.reason: flow drop

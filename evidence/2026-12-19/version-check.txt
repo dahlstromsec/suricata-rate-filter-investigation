@@ -1,0 +1,7 @@
+Number of concurrent jobs: 1
+===> suricata-verify-2257: SKIPPED: only for version 8.0.6
+
+PASSED:  0
+FAILED:  0
+SKIPPED: 1
+[exit 0]

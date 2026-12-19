@@ -1,0 +1,40 @@
+{
+  "timestamp": "2023-11-14T22:13:41.000000+0000",
+  "flow_id": 1407375332379436,
+  "pcap_cnt": 14,
+  "event_type": "alert",
+  "src_ip": "198.51.100.1",
+  "src_port": 41013,
+  "dest_ip": "192.0.2.1",
+  "dest_port": 9000,
+  "proto": "UDP",
+  "ip_v": 4,
+  "pkt_src": "wire/pcap",
+  "alert": {
+    "action": "blocked",
+    "gid": 1,
+    "signature_id": 1000004,
+    "rev": 1,
+    "signature": "Bug 2257 active rate filter",
+    "category": "",
+    "severity": 3
+  },
+  "app_proto": "failed",
+  "direction": "to_server",
+  "flow": {
+    "pkts_toserver": 1,
+    "pkts_toclient": 0,
+    "bytes_toserver": 48,
+    "bytes_toclient": 0,
+    "start": "2023-11-14T22:13:41.000000+0000",
+    "src_ip": "198.51.100.1",
+    "dest_ip": "192.0.2.1",
+    "src_port": 41013,
+    "dest_port": 9000
+  },
+  "packet": "AgAAAAACAgAAAAABCABFAAAioDUAAEAR7l/GM2QBwAACAaA1IygADpaOUkYyMjU3",
+  "packet_info": {
+    "linktype": 1,
+    "linktype_name": "EN10MB"
+  }
+}

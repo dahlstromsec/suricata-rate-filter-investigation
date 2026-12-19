@@ -1,0 +1,12 @@
+Notice: pgsql: Protocol detector and parser enabled by default for PGSQL.
+Test SCThresholdConfTest24 - rate_filter timeout expiry           : Info: threshold-config: Threshold config parsed: 1 rule(s) found
+pass
+Test SCThresholdConfTest25 - rate_filter timeout in window        : Info: threshold-config: Threshold config parsed: 1 rule(s) found
+pass
+Test SCThresholdConfTest26 - rate_filter timeout sub-second       : Info: threshold-config: Threshold config parsed: 1 rule(s) found
+pass
+==== TEST RESULTS ====
+PASSED: 3
+FAILED: 0
+======================
+[exit 0]

@@ -1,0 +1,177 @@
+[
+  {
+    "ref": "suricata-7.0.17",
+    "commit": "f707f3208de8216e4eccada5c10e6edce460a82a",
+    "file_sha256": "4e3dc4d38a2989325fc3b04580dee7fa312d6a1a72fe33ed3a4a5892ac760ad6",
+    "functions": {
+      "ThresholdTimeoutCheck": {
+        "start": 159,
+        "end": 190,
+        "sha256": "3ba456cb57cb49e47cd96a31f3eab80bac15dc4dc4930b784d61a7e582a87513"
+      },
+      "PacketAlertThreshold": {
+        "start": 602,
+        "end": 639,
+        "sha256": "7b1eda0a3028686bf1d816ee76d6bf0faa696225bac9635d53383aebb79cebee"
+      },
+      "RateFilterSetAction": {
+        "start": 292,
+        "end": 315,
+        "sha256": "b848d83832b0bb84de872ffdcb02f50c4f3efe74e77583d0708c286b595070c3"
+      },
+      "IsThresholdReached": {
+        "start": 327,
+        "end": 362,
+        "sha256": "f9a748e83fa60a02f9c0635ca87060732aa90dee56b6aa6166c95fe30b5b8f5d"
+      }
+    }
+  },
+  {
+    "ref": "suricata-8.0.6",
+    "commit": "4c28cc1b4ac64f48efdca6ce3e09748227a04a7e",
+    "file_sha256": "bfb5bee1b6b04130abf5a2e77a860350d5f22d34cbfb287e03d81b2350ad9472",
+    "functions": {
+      "ThresholdEntryExpire": {
+        "start": 182,
+        "end": 190,
+        "sha256": "1cd422acc278bdb5cb303d18bbc28f40eab86e8be40fef9d08360a71bffec8d7"
+      },
+      "ThresholdSetup": {
+        "start": 667,
+        "end": 710,
+        "sha256": "9f64000f7baa5d10923196d2e1eb194b3cd6fd76a31e58baf8fe2e116528fb75"
+      },
+      "ThresholdCheckUpdate": {
+        "start": 712,
+        "end": 856,
+        "sha256": "90403d80fe11a06770938d63a94d8e3adc0aed798b4050958fb606b68e0b044b"
+      },
+      "PacketAlertThreshold": {
+        "start": 961,
+        "end": 1002,
+        "sha256": "63b9cd7f35269a34c5e04281a12baac156ecfbd037cacdd7589ac94b92491d84"
+      },
+      "RateFilterSetAction": {
+        "start": 624,
+        "end": 647,
+        "sha256": "e831d866d1ec57cab5a762e541882b9c969ffe1734077759d9906525ca6718d3"
+      },
+      "ThresholdGetFromHash": {
+        "start": 858,
+        "end": 916,
+        "sha256": "5e685e677a2ff83eaae1b0c71c3c4e652ad776d3daccc8edf9e9a9ae88c4fa18"
+      }
+    }
+  },
+  {
+    "ref": "suricata-8.0.7",
+    "commit": "d681600f3648030a67f7d618d30742bfd5fe7169",
+    "file_sha256": "0803bf9d79c9bb648f8c84fc1cde037e9972f339bbd0f1b35820901be877848f",
+    "functions": {
+      "ThresholdEntryExpire": {
+        "start": 205,
+        "end": 213,
+        "sha256": "1cd422acc278bdb5cb303d18bbc28f40eab86e8be40fef9d08360a71bffec8d7"
+      },
+      "ThresholdSetup": {
+        "start": 811,
+        "end": 854,
+        "sha256": "9f64000f7baa5d10923196d2e1eb194b3cd6fd76a31e58baf8fe2e116528fb75"
+      },
+      "ThresholdCheckUpdate": {
+        "start": 856,
+        "end": 1000,
+        "sha256": "0f4ddcf19b592510dc147ebfafbd5b09aba895e9033c4598310ba924a8c742c1"
+      },
+      "PacketAlertThreshold": {
+        "start": 1107,
+        "end": 1149,
+        "sha256": "62522cfa97519669c31f51a8f4bccb433aaeb8f0023c05abbb67245d00a80c56"
+      },
+      "RateFilterSetAction": {
+        "start": 768,
+        "end": 791,
+        "sha256": "e831d866d1ec57cab5a762e541882b9c969ffe1734077759d9906525ca6718d3"
+      },
+      "ThresholdGetFromHash": {
+        "start": 1002,
+        "end": 1061,
+        "sha256": "3c0038f70607c0c2b902cb23a0eb1c6d46d64c1db7c6c6fd33895d5665b8de31"
+      }
+    }
+  },
+  {
+    "ref": "suricata-8.0.8",
+    "commit": "89d2ac5e371873c32c8acbd7a02170a99c39bb0c",
+    "file_sha256": "0803bf9d79c9bb648f8c84fc1cde037e9972f339bbd0f1b35820901be877848f",
+    "functions": {
+      "ThresholdEntryExpire": {
+        "start": 205,
+        "end": 213,
+        "sha256": "1cd422acc278bdb5cb303d18bbc28f40eab86e8be40fef9d08360a71bffec8d7"
+      },
+      "ThresholdSetup": {
+        "start": 811,
+        "end": 854,
+        "sha256": "9f64000f7baa5d10923196d2e1eb194b3cd6fd76a31e58baf8fe2e116528fb75"
+      },
+      "ThresholdCheckUpdate": {
+        "start": 856,
+        "end": 1000,
+        "sha256": "0f4ddcf19b592510dc147ebfafbd5b09aba895e9033c4598310ba924a8c742c1"
+      },
+      "PacketAlertThreshold": {
+        "start": 1107,
+        "end": 1149,
+        "sha256": "62522cfa97519669c31f51a8f4bccb433aaeb8f0023c05abbb67245d00a80c56"
+      },
+      "RateFilterSetAction": {
+        "start": 768,
+        "end": 791,
+        "sha256": "e831d866d1ec57cab5a762e541882b9c969ffe1734077759d9906525ca6718d3"
+      },
+      "ThresholdGetFromHash": {
+        "start": 1002,
+        "end": 1061,
+        "sha256": "3c0038f70607c0c2b902cb23a0eb1c6d46d64c1db7c6c6fd33895d5665b8de31"
+      }
+    }
+  },
+  {
+    "ref": "8dbc5cc811cd9dff751a9f27481c1f1e40b4d0b6",
+    "commit": "8dbc5cc811cd9dff751a9f27481c1f1e40b4d0b6",
+    "file_sha256": "d9ae587d12b23cc9a47c5654c4793492cea92b5a586ea35fd5da947c165b3be0",
+    "functions": {
+      "ThresholdEntryExpire": {
+        "start": 342,
+        "end": 347,
+        "sha256": "4b11a4004c03906ce6093ce662d2d26b3d8a5e83e8785944f55ef9773ebb8904"
+      },
+      "ThresholdSetup": {
+        "start": 944,
+        "end": 1000,
+        "sha256": "01cd73292ac74705eba826991228428eb245ac9a4150232a54e88e41de778d53"
+      },
+      "ThresholdCheckUpdate": {
+        "start": 1002,
+        "end": 1163,
+        "sha256": "dbcd4a3dc9198cb630d9266f966b33e94349e04039c2b1fa96dda9b5a9d90fc9"
+      },
+      "PacketAlertThreshold": {
+        "start": 1270,
+        "end": 1312,
+        "sha256": "ee9d85016748f7d39b46d540f8f60027421a1ee44d2ea9687264a70ad199524d"
+      },
+      "RateFilterSetAction": {
+        "start": 901,
+        "end": 924,
+        "sha256": "f3875e8e0d13bff7166d026a032d76900836ef7c2624cefd6a2d3171784a0555"
+      },
+      "ThresholdGetFromHash": {
+        "start": 1165,
+        "end": 1224,
+        "sha256": "fb762e6ae54e60b59152d5dae507562f5275d7bffbc39725a1512ac7d2e12ea3"
+      }
+    }
+  }
+]

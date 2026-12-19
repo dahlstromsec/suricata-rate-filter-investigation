@@ -1,0 +1,102 @@
+{
+  "date_utc": "2026-12-19",
+  "source_commits": {
+    "original": "4c28cc1b4ac64f48efdca6ce3e09748227a04a7e",
+    "candidate": "4c28cc1b4ac64f48efdca6ce3e09748227a04a7e",
+    "release": "3bf1a76706146e21f1c0bb3acf97fad2936c9ccd",
+    "verify": "d246f6e50b8912b2da2f4db9c2656956fa789867"
+  },
+  "toolchain": {
+    "OS": "Ubuntu 24.04.5 LTS",
+    "gcc": "13.3.0",
+    "cargo": "1.75.0",
+    "rustc": "1.75.0",
+    "cbindgen": "0.26.0",
+    "PyYAML": "6.0.1",
+    "patch": "2.7.6",
+    "git": "2.43.0"
+  },
+  "inputs_sha256": {
+    "base.tar": "40d0ea5a2d659fd28242aae763c99dd48ed400ebf327f376aaac516f23d01574",
+    "release.tar.gz": "b5ed7f21d2b161a673f7f01266f767fc4e81ed9559edd6c761358326e8af9532",
+    "context.patch": "a71add4f357984b7b2df9b68bf9e3d69b1aabd89ba84dd9b59619f6637e8c62a",
+    "verify/run.py": "c4afe70c2c4ed0544c4a9c7ed4d629516c0c38562d51b59c026bfba85313197a",
+    "verify/lib/common.py": "ce30a455ed3cae0a862c0bd35ce7734d800303b8f1f808607d907c004dc1099b",
+    "repo/patches/0001-threshold-cleanup-regression.patch": "a92aec14b414a76a8bd5dee1e78f68d2c7059e1fa5e904a288f0f5f26dda98ef",
+    "repo/patches/0002-threshold-retain-active-rate-actions.patch": "582769f10a700e9990491359eaadbb5145b8082792c7501c4f9f35a3c8240a5d",
+    "repo/tests/engine/concurrency.c": "2fd1b8ec1bd581e590da4d884bd7b524cd2acaeaba1ea90082fee4f5b45e901e",
+    "repo/tests/focused-harness/run_harness.py": "07f751bbf4c8db92b951885044c83d17718f1ed94a900e5e9b6ee97710929164",
+    "repo/tests/suricata-verify-2257/activate.pcap": "c0e8c9fee070bcd634b19c498d9cd047b93517bafda08d32836388637019b9b7",
+    "repo/tests/suricata-verify-2257/clock.pcap": "871204cc9a03785b87f324f41c5207f7347ffd15820de58807a29811fe4ed735",
+    "repo/tests/suricata-verify-2257/drive.py": "2554837e9355d0c77e7f0847cb426816a561e2d9a578f40914548208798bf2a8",
+    "repo/tests/suricata-verify-2257/generate.py": "306aa4bc621ed23dc8e027611a494598eced8e5d6acddbd6e7b58e96c7577c98",
+    "repo/tests/suricata-verify-2257/input.pcap": "0435b58bbe4e97274c072aa8ad919fb9d3eb0ea0f2ed571cce424255bc23392d",
+    "repo/tests/suricata-verify-2257/probe.pcap": "015592033dfb403e313942d3605018ca525813fd8deb49a1f858991b196af2c4",
+    "repo/tests/suricata-verify-2257/suricata.yaml": "7b2f67e4cd7020bc1c29739f5343acc8ae940dfbc19da97ff1ae8027fab3307f",
+    "repo/tests/suricata-verify-2257/test.rules": "e105a148b1babb2c73ccfdbabe7f2f9d305e73342fd7a86a61fe3126eabe73e9",
+    "repo/tests/suricata-verify-2257/test.yaml": "929c6cb3039598aa769adb327460bcb11a662bdd29e94085c6e62503fd0f6f86",
+    "repo/tests/suricata-verify-2257/threshold.config": "c29533958c9bc343e02c563852109bbb0c9494fc13231b1d1d490e611484eedb",
+    "repo/tools/layout_options.c": "81149115a304e18c8770ccdb118e379d383062a73c5fd69e4b41e0256e1d0ea0"
+  },
+  "builds": {
+    "unit-original": {
+      "version": "This is Suricata version 8.0.6 RELEASE",
+      "exit": 0,
+      "log_sha256": "3c64431a05a239233e2aea0090f44fe98023c59a11de1f5aee042ebb23c075d2",
+      "binary_sha256": "a7faeee8628976da226eb22500d7ee33431ae1b111604db68b7ad55a08d40942",
+      "threshold_sha256": "bfb5bee1b6b04130abf5a2e77a860350d5f22d34cbfb287e03d81b2350ad9472",
+      "tests_source_sha256": "e082673190dccffb2c65b6486e64e01f354986a3c1d0a89e194276164970c1b1",
+      "lockfile_sha256": "e57f5391eb9a5f235d11aad969ad56e667cc4bf60a889a0f110486a15001df25"
+    },
+    "debug-original": {
+      "version": "This is Suricata version 8.0.6 RELEASE",
+      "exit": 0,
+      "log_sha256": "6c7c14abbf9f20d23da6bee76b096d4cd4c08ff5ab1cd2bd67c8899b9a20740d",
+      "binary_sha256": "233d81bfaaa737805495846ac1653b3b85a3afa99b04a2846559d63fb5a4d917",
+      "threshold_sha256": "bfb5bee1b6b04130abf5a2e77a860350d5f22d34cbfb287e03d81b2350ad9472",
+      "tests_source_sha256": "119244421e9ddc887678f21bcbeff971a32c13208120628124d2eda9051a8d79",
+      "lockfile_sha256": "e57f5391eb9a5f235d11aad969ad56e667cc4bf60a889a0f110486a15001df25"
+    },
+    "unit-candidate": {
+      "version": "This is Suricata version 8.0.6 RELEASE",
+      "exit": 0,
+      "log_sha256": "70e14619a9267b97ea374bd49c5fda80925f3862680df9f9bdab1bde82952f72",
+      "binary_sha256": "81837088943526a0ab4f8322daceb944d91641ee6a9eaf3b24e893af07b9a4d9",
+      "threshold_sha256": "7cc85a6734f0a2c7922b3807e996eba10155b8e1664266045cf3103ab9c3c4a2",
+      "tests_source_sha256": "e082673190dccffb2c65b6486e64e01f354986a3c1d0a89e194276164970c1b1",
+      "lockfile_sha256": "e57f5391eb9a5f235d11aad969ad56e667cc4bf60a889a0f110486a15001df25"
+    },
+    "debug-candidate": {
+      "version": "This is Suricata version 8.0.6 RELEASE",
+      "exit": 0,
+      "log_sha256": "f9a49f928cf10bb44da5f29ea78a8aa2ca04c0acd69bbcc6f5cddc7f9042a33b",
+      "binary_sha256": "ab981865e5ac59313d6db5de960a308021ed57b5b8f284a35c16c3b1c7a11e4d",
+      "threshold_sha256": "7cc85a6734f0a2c7922b3807e996eba10155b8e1664266045cf3103ab9c3c4a2",
+      "tests_source_sha256": "119244421e9ddc887678f21bcbeff971a32c13208120628124d2eda9051a8d79",
+      "lockfile_sha256": "e57f5391eb9a5f235d11aad969ad56e667cc4bf60a889a0f110486a15001df25"
+    },
+    "unit-release": {
+      "version": "This is Suricata version 8.0.9 RELEASE",
+      "exit": 0,
+      "log_sha256": "71eab32d01a3669406da1525e5bd20fd447021cd7fc866e82bf8064d4eaf779d",
+      "binary_sha256": "3b55b362ad6910a38def97ee49a289e5effc6d80bfd8e161ee182aa8f6086eac",
+      "threshold_sha256": "41e3c734dcef251965785de82e1012c53c7aa3055c36509ebf08d5c97c17ce4b",
+      "tests_source_sha256": "fdcf7158b7801e0aa23b5e520d25cd87f4eb2c11484045057a15838b948e9314",
+      "lockfile_sha256": "af59a3ba151509896a924acadaee4653ef22ebb182730abccf9aa9cecb983dae"
+    },
+    "debug-release": {
+      "version": "This is Suricata version 8.0.9 RELEASE",
+      "exit": 0,
+      "log_sha256": "d5524eba932148e6c52f1a58c0b27f0e771b93ea5a4724864055fcd579b91f47",
+      "binary_sha256": "8311b83419159786b0261edf57d35b3be6b3072409701edb1b96129174236e83",
+      "threshold_sha256": "41e3c734dcef251965785de82e1012c53c7aa3055c36509ebf08d5c97c17ce4b",
+      "tests_source_sha256": "e652260b7306bf360e455349856bf0a3127821d6833d91e88b49b03e09375022",
+      "lockfile_sha256": "af59a3ba151509896a924acadaee4653ef22ebb182730abccf9aa9cecb983dae"
+    }
+  },
+  "model_outputs_sha256": {
+    "original.txt": "57473b79add4bf7ad0ea13d5f5729d4a8dfe5c84728e89ff0934115cecbf4067",
+    "patched.txt": "4c13416d3b431e854051c0ab518ffb22e05100cada8d4a1ba316364aa8947ea1",
+    "manifest.json": "277b8948384be28e47ce426086eb14e04a96326ec7e9d7c0a7ab0065f7759000"
+  }
+}

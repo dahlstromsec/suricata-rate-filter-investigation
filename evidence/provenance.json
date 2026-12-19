@@ -1,0 +1,63 @@
+{
+  "suricata": "4c28cc1b4ac64f48efdca6ce3e09748227a04a7e",
+  "suricata_verify": "d246f6e50b8912b2da2f4db9c2656956fa789867",
+  "engine_run": "clean-20261110T141804.478134Z",
+  "audit_run": "audit-20261110T142307.912709Z",
+  "verify_batches": [
+    "execution-20261110T162300.964585Z",
+    "execution-20261110T170924.767386Z"
+  ],
+  "toolchain": {
+    "os": "Ubuntu 24.04.5 LTS x86_64",
+    "gcc": "13.3.0",
+    "rustc": "1.75.0",
+    "cargo": "1.75.0",
+    "cbindgen": "0.26.0",
+    "CFLAGS": "-O1 -g -fno-omit-frame-pointer"
+  },
+  "unit_builds": {
+    "original": {
+      "binary_sha256": "efaf0f289143b9681f44b939ca0d38d6f47fcd35cec3f59b7698c47f3c113ceb",
+      "test_source_sha256": "6ffe7ad89f742bfe9c856adc45fb8612010a80a69facdb00e747a8e8492e1252",
+      "threshold_source_sha256": "bfb5bee1b6b04130abf5a2e77a860350d5f22d34cbfb287e03d81b2350ad9472",
+      "no_preexisting_objects": true,
+      "c_compile_commands": 586
+    },
+    "patched": {
+      "binary_sha256": "10f8aa682fbbf3700cbffb6e2d8f34c8ade23a19ade63e4ad08ae73b0d30642d",
+      "test_source_sha256": "6ffe7ad89f742bfe9c856adc45fb8612010a80a69facdb00e747a8e8492e1252",
+      "threshold_source_sha256": "7cc85a6734f0a2c7922b3807e996eba10155b8e1664266045cf3103ab9c3c4a2",
+      "no_preexisting_objects": true,
+      "c_compile_commands": 586
+    }
+  },
+  "debug_builds": {
+    "original": {
+      "threshold_source_sha256": "bfb5bee1b6b04130abf5a2e77a860350d5f22d34cbfb287e03d81b2350ad9472",
+      "binary_sha256": "ccb8e2f455e3225f431ce5581f8ff0f96056e19847d436e68c59acea54cf3368"
+    },
+    "candidate": {
+      "threshold_source_sha256": "7cc85a6734f0a2c7922b3807e996eba10155b8e1664266045cf3103ab9c3c4a2",
+      "binary_sha256": "654cb6f62fb2b79ed9966759c00a06d9f6384c43dda8eb48add095cf8d72d922"
+    }
+  },
+  "archival_sha256": {
+    "phase3/evidence/audit-20261110T142307.912709Z/review.json": "e1c99a068c279313102c53cf8f2a9d24fab861493c74acfdacccffcc45cb64e7",
+    "phase3/evidence/clean-20261110T141804.478134Z/collected/evidence/clean-result.json": "d60c99df9e6bb90176b13136068881cc64a98e3c9516920e2365f789084b0f4f",
+    "phase3/evidence/review-20261110T142033.845439Z/layout-options.txt": "702fcabfbd7fb14144933d95c13ec1d0fe9bcca39ac07d7b293b722bb0c2d7ba",
+    "phase3/concurrency.c": "14ac4b92d965fad1267330d265bcf47187bea8c162d46277f5c6382b2735dec9",
+    "run_harness.py": "2f9a58c28847336a57dfda1d94c563bf167d9446fbaadd143b51fab86212a08a",
+    "phase3/evidence/clean-20261110T141804.478134Z/collected/evidence/original-regression.txt": "673cd86baa7172aa064180cdcda92ae0a4f3854f7a8fdac4c137c7d36c8beb5f",
+    "phase3/evidence/clean-20261110T141804.478134Z/collected/evidence/original-existing-threshold-tests.txt": "20d80d86a423e731a8acacdb699980f90a94507b0079066f3a9e0cb7f39e7bec",
+    "phase3/evidence/clean-20261110T141804.478134Z/collected/evidence/original-concurrency.txt": "26fee656030f58bd7deae75297108973bcd9122871701f79adc430d371a18cc1",
+    "phase3/evidence/clean-20261110T141804.478134Z/collected/evidence/patched-regression.txt": "91b4a3b16c1139fe2d1e3a1eafb42518173640656d065b88a2e283113e73ca02",
+    "phase3/evidence/clean-20261110T141804.478134Z/collected/evidence/patched-existing-threshold-tests.txt": "1aad46fd227fd487296f6fecbde1a4573ae8c8f5137e8705cb70ab43c4e73e79",
+    "phase3/evidence/clean-20261110T141804.478134Z/collected/evidence/patched-concurrency.txt": "8e7632370b9059f28f2337c64dc9df6d60c74be6a7b3516bbff959821825ac9e",
+    "phase4/evidence/execution-20261110T162300.964585Z/collected/evidence/result.json": "5cb26eba86786ee4dfe8683cf5dbb2d36f8ba9ed8e6cef321373dd109cae4a7c",
+    "phase4/evidence/execution-20261110T170924.767386Z/collected/evidence/result.json": "774e0075e6a224e33ced98ad48480b6af4596102f6ee9da280becb477db1d11b",
+    "phase4/evidence/execution-20261110T170924.767386Z/collected/evidence/original-01/suricata-verify-2257/output/engine.log": "ee8729b0b62605002da38689d5d9ffca4e894317f1f0b3e5db97dcf276e37871",
+    "phase4/evidence/execution-20261110T170924.767386Z/collected/evidence/original-01/suricata-verify-2257/output/eve.json": "02cb85cd006f79a72f12a2f745b90513032027c62840ea14e4a12699a3cad2ef",
+    "phase4/evidence/execution-20261110T170924.767386Z/collected/evidence/candidate-01/suricata-verify-2257/output/engine.log": "cb737f495cefc76179c074ab1a27179c8b4b24833b6bed51e7ae1314cec21b88",
+    "phase4/evidence/execution-20261110T170924.767386Z/collected/evidence/candidate-01/suricata-verify-2257/output/eve.json": "65fbb7e53a25e770aac5eed373121a2bd2733f73b750ea248a84210e1749fb38"
+  }
+}

@@ -1,0 +1,4 @@
+original=88 candidate=96 compact=88
+timeout offsets: original=24 candidate=24 compact=24
+compact cached timeout offset=20
+[exit 0]

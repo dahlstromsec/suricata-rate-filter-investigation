@@ -1,0 +1,676 @@
+command=["./src/suricata", "-u", "-U", "^SCThresholdConfTest2257"]
+cwd=.
+Test SCThresholdConfTest2257Cleanup15_300                         : 
+RF2257 case count=10 seconds=15 timeout=300 cleanup=1 track=by_src
+Info: threshold-config: Threshold config parsed: 1 rule(s) found
+
+RF2257 event t=1000.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1001.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1002.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1003.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1004.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1005.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1006.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1007.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1008.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1009.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1010.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1015.000000 removed=0
+
+RF2257 event t=1016.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1016.000000 removed=0
+
+RF2257 event t=1016.001000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1310.000000 removed=0
+
+RF2257 event t=1310.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1310.999999 removed=0
+
+RF2257 event t=1310.999999 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1311.000000 removed=1
+
+RF2257 event t=1311.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+pass
+Test SCThresholdConfTest2257Cleanup15_3000                        : 
+RF2257 case count=10 seconds=15 timeout=3000 cleanup=1 track=by_src
+Info: threshold-config: Threshold config parsed: 1 rule(s) found
+
+RF2257 event t=1000.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1001.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1002.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1003.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1004.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1005.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1006.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1007.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1008.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1009.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1010.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1015.000000 removed=0
+
+RF2257 event t=1016.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1016.000000 removed=0
+
+RF2257 event t=1016.001000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=4010.000000 removed=0
+
+RF2257 event t=4010.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=4010.999999 removed=0
+
+RF2257 event t=4010.999999 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=4011.000000 removed=1
+
+RF2257 event t=4011.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+pass
+Test SCThresholdConfTest2257Cleanup60_300                         : 
+RF2257 case count=10 seconds=60 timeout=300 cleanup=1 track=by_src
+Info: threshold-config: Threshold config parsed: 1 rule(s) found
+
+RF2257 event t=1000.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1001.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1002.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1003.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1004.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1005.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1006.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1007.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1008.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1009.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1010.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1060.000000 removed=0
+
+RF2257 event t=1061.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1061.000000 removed=0
+
+RF2257 event t=1061.001000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1310.000000 removed=0
+
+RF2257 event t=1310.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1310.999999 removed=0
+
+RF2257 event t=1310.999999 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1311.000000 removed=1
+
+RF2257 event t=1311.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+pass
+Test SCThresholdConfTest2257Cleanup60_3000                        : 
+RF2257 case count=10 seconds=60 timeout=3000 cleanup=1 track=by_src
+Info: threshold-config: Threshold config parsed: 1 rule(s) found
+
+RF2257 event t=1000.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1001.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1002.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1003.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1004.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1005.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1006.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1007.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1008.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1009.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1010.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1060.000000 removed=0
+
+RF2257 event t=1061.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1061.000000 removed=0
+
+RF2257 event t=1061.001000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=4010.000000 removed=0
+
+RF2257 event t=4010.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=4010.999999 removed=0
+
+RF2257 event t=4010.999999 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=4011.000000 removed=1
+
+RF2257 event t=4011.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+pass
+Test SCThresholdConfTest2257Cleanup120_300                        : 
+RF2257 case count=10 seconds=120 timeout=300 cleanup=1 track=by_src
+Info: threshold-config: Threshold config parsed: 1 rule(s) found
+
+RF2257 event t=1000.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1001.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1002.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1003.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1004.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1005.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1006.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1007.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1008.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1009.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1010.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1120.000000 removed=0
+
+RF2257 event t=1121.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1121.000000 removed=0
+
+RF2257 event t=1121.001000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1310.000000 removed=0
+
+RF2257 event t=1310.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1310.999999 removed=0
+
+RF2257 event t=1310.999999 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1311.000000 removed=1
+
+RF2257 event t=1311.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+pass
+Test SCThresholdConfTest2257Control15_300                         : 
+RF2257 case count=10 seconds=15 timeout=300 cleanup=0 track=by_src
+Info: threshold-config: Threshold config parsed: 1 rule(s) found
+
+RF2257 event t=1000.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1001.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1002.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1003.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1004.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1005.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1006.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1007.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1008.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1009.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1010.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1310.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1310.999999 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1311.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+pass
+Test SCThresholdConfTest2257Control15_3000                        : 
+RF2257 case count=10 seconds=15 timeout=3000 cleanup=0 track=by_src
+Info: threshold-config: Threshold config parsed: 1 rule(s) found
+
+RF2257 event t=1000.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1001.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1002.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1003.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1004.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1005.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1006.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1007.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1008.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1009.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1010.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=4010.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=4010.999999 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=4011.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+pass
+Test SCThresholdConfTest2257Control60_300                         : 
+RF2257 case count=10 seconds=60 timeout=300 cleanup=0 track=by_src
+Info: threshold-config: Threshold config parsed: 1 rule(s) found
+
+RF2257 event t=1000.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1001.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1002.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1003.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1004.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1005.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1006.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1007.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1008.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1009.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1010.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1061.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1061.001000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1310.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1310.999999 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1311.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+pass
+Test SCThresholdConfTest2257Control60_3000                        : 
+RF2257 case count=10 seconds=60 timeout=3000 cleanup=0 track=by_src
+Info: threshold-config: Threshold config parsed: 1 rule(s) found
+
+RF2257 event t=1000.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1001.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1002.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1003.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1004.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1005.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1006.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1007.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1008.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1009.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1010.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1061.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1061.001000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=4010.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=4010.999999 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=4011.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+pass
+Test SCThresholdConfTest2257Control120_300                        : 
+RF2257 case count=10 seconds=120 timeout=300 cleanup=0 track=by_src
+Info: threshold-config: Threshold config parsed: 1 rule(s) found
+
+RF2257 event t=1000.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1001.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1002.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1003.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1004.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1005.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1006.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1007.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1008.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1009.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1010.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1121.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1121.001000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1310.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1310.999999 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1311.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+pass
+Test SCThresholdConfTest2257ByDst                                 : 
+RF2257 case count=10 seconds=15 timeout=300 cleanup=1 track=by_dst
+Info: threshold-config: Threshold config parsed: 1 rule(s) found
+
+RF2257 event t=1000.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1001.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1002.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1003.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1004.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1005.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1006.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1007.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1008.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1009.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1010.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1015.000000 removed=0
+
+RF2257 event t=1016.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1016.000000 removed=0
+
+RF2257 event t=1016.001000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1310.000000 removed=0
+
+RF2257 event t=1310.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1310.999999 removed=0
+
+RF2257 event t=1310.999999 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1311.000000 removed=1
+
+RF2257 event t=1311.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+pass
+Test SCThresholdConfTest2257ByRule                                : 
+RF2257 case count=10 seconds=15 timeout=300 cleanup=1 track=by_rule
+Info: threshold-config: Threshold config parsed: 1 rule(s) found
+
+RF2257 event t=1000.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1001.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1002.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1003.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1004.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1005.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1006.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1007.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1008.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1009.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1010.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1015.000000 removed=0
+
+RF2257 event t=1016.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1016.000000 removed=0
+
+RF2257 event t=1016.001000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1310.000000 removed=0
+
+RF2257 event t=1310.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1310.999999 removed=0
+
+RF2257 event t=1310.999999 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1311.000000 removed=1
+
+RF2257 event t=1311.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+pass
+Test SCThresholdConfTest2257ByBoth                                : 
+RF2257 case count=10 seconds=15 timeout=300 cleanup=1 track=by_both
+Info: threshold-config: Threshold config parsed: 1 rule(s) found
+
+RF2257 event t=1000.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1001.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1002.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1003.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1004.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1005.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1006.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1007.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1008.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1009.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1010.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1015.000000 removed=0
+
+RF2257 event t=1016.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1016.000000 removed=0
+
+RF2257 event t=1016.001000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1310.000000 removed=0
+
+RF2257 event t=1310.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1310.999999 removed=0
+
+RF2257 event t=1310.999999 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1311.000000 removed=1
+
+RF2257 event t=1311.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+pass
+Test SCThresholdConfTest2257CountWindow                           : Info: threshold-config: Threshold config parsed: 1 rule(s) found
+
+RF2257 event t=1000.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1001.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1002.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1003.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1004.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1005.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1006.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1007.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1008.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1009.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1016.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1017.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1018.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1019.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1020.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1021.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1022.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1023.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1024.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1025.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1026.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+pass
+Test SCThresholdConfTest2257CountEquality                         : Info: threshold-config: Threshold config parsed: 1 rule(s) found
+
+RF2257 event t=1000.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1001.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1002.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1003.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1004.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1005.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1006.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1007.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1008.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1009.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 cleanup t=1015.000000 removed=0
+
+RF2257 event t=1015.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+pass
+Test SCThresholdConfTest2257NormalExpiry                          : Info: threshold-config: Threshold config parsed: 1 rule(s) found
+
+RF2257 event t=1000.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=0 alert_action=0 rate_modified=0 expected_drop=0 expected_alert=0
+
+RF2257 event t=1001.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 cleanup t=1015.000000 removed=0
+
+RF2257 cleanup t=1016.000000 removed=1
+
+RF2257 event t=1016.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=0 alert_action=0 rate_modified=0 expected_drop=0 expected_alert=0
+
+RF2257 event t=1017.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+pass
+Test SCThresholdConfTest2257Sources                               : Info: threshold-config: Threshold config parsed: 1 rule(s) found
+
+RF2257 event t=1000.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1000.000000 src=198.51.100.2 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1001.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1001.000000 src=198.51.100.2 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1002.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1002.000000 src=198.51.100.2 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1003.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1004.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1005.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1006.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1007.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1008.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1009.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1010.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 cleanup t=1016.000000 removed=1
+
+RF2257 event t=1016.001000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.002000 src=198.51.100.2 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+pass
+==== TEST RESULTS ====
+PASSED: 17
+FAILED: 0
+======================
+
+[exit 0]

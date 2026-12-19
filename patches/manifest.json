@@ -1,0 +1,19 @@
+{
+  "base": "4c28cc1b4ac64f48efdca6ce3e09748227a04a7e",
+  "patches": {
+    "0001-threshold-cleanup-regression.patch": {
+      "executed_sha256": "0c8c140aba338284be5dff0208a0188293c31fcfb9278ae5bb7f57836e836a62",
+      "review_export_sha256": "9321b0197509fc8897d54a13bfcc53ab9e88a06473cd09ddefc7951acfbc50cc",
+      "public_sha256": "a92aec14b414a76a8bd5dee1e78f68d2c7059e1fa5e904a288f0f5f26dda98ef"
+    },
+    "0002-threshold-retain-active-rate-actions.patch": {
+      "executed_sha256": "582769f10a700e9990491359eaadbb5145b8082792c7501c4f9f35a3c8240a5d",
+      "review_export_sha256": "582769f10a700e9990491359eaadbb5145b8082792c7501c4f9f35a3c8240a5d",
+      "public_sha256": "582769f10a700e9990491359eaadbb5145b8082792c7501c4f9f35a3c8240a5d"
+    }
+  },
+  "changes": {
+    "0001": "Review export updated one obsolete comment. Public copy substitutes documentation addresses.",
+    "0002": "Byte-identical to the candidate used for both suites."
+  }
+}

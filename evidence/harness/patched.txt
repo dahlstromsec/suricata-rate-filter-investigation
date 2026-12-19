@@ -1,0 +1,13 @@
+mode,seconds,timeout,trigger_relative,cleanup_relative,removed,probe_action
+no_cleanup,15,300,10,NA,0,drop
+cleanup,15,300,10,16,0,drop
+no_cleanup,15,3000,10,NA,0,drop
+cleanup,15,3000,10,16,0,drop
+no_cleanup,60,300,10,NA,0,drop
+cleanup,60,300,10,61,0,drop
+no_cleanup,60,3000,10,NA,0,drop
+cleanup,60,3000,10,61,0,drop
+no_cleanup,120,300,10,NA,0,drop
+cleanup,120,300,10,121,0,drop
+late_activation,60,30,59,61,0,drop
+PASS: matrix, cleanup contrast, count boundary, timeout boundary, busy/ref checks, late activation, non-rate expiry

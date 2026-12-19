@@ -1,0 +1,1 @@
+alert udp 198.51.100.1 any -> 192.0.2.1 9000 (msg:"Bug 2257 active rate filter"; content:"RF2257"; sid:1000004; rev:1;)

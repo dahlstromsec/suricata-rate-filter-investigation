@@ -1,0 +1,237 @@
+Docker invocations (temporary host directory replaced by ${VALIDATION_DIR})
+
+pkexec /usr/bin/docker run --rm --pull=never --network=none --cap-drop=ALL --security-opt=no-new-privileges --read-only --user=1000:1000 --pids-limit=1024 --cpus=12 --memory=18g --tmpfs=/tmp:exec,nosuid,nodev,size=2g --mount=type=bind,src=${VALIDATION_DIR}/input,dst=/inputs,readonly --mount=type=bind,src=${VALIDATION_DIR}/runs,dst=/work --workdir=/work --env=PYTHONDONTWRITEBYTECODE=1 --env=PYTHONPATH=/inputs --env=CARGO_HOME=/work/cargo --env=CARGO_NET_OFFLINE=true --env=TZ=UTC --env=LC_ALL=C --entrypoint=/bin/bash suricata-build:snapshot /inputs/start.sh
+pkexec /usr/bin/docker run --rm --pull=never --network=none --cap-drop=ALL --security-opt=no-new-privileges --read-only --user=1000:1000 --pids-limit=1024 --cpus=12 --memory=18g --tmpfs=/tmp:exec,nosuid,nodev,size=2g --mount=type=bind,src=${VALIDATION_DIR}/input,dst=/inputs,readonly --mount=type=bind,src=${VALIDATION_DIR}/release-runs,dst=/work --workdir=/work --env=PYTHONDONTWRITEBYTECODE=1 --env=PYTHONPATH=/inputs --env=CARGO_HOME=/work/cargo --env=CARGO_NET_OFFLINE=true --env=TZ=UTC --env=LC_ALL=C --entrypoint=/bin/bash suricata-build:snapshot /inputs/release.sh
+
+The following are literal command transcripts of the mounted scripts.
+Paths under /inputs and /work are container paths. The source checkout, two
+archives, dependency cache, Verify runner and test inputs were staged in advance.
+The project reproduction guide describes the portable 8.0.6 workflow.
+
+/inputs/start.sh
+
+#!/bin/bash
+set -eu
+mkdir -p /work/cargo
+if [ ! -d /work/cargo/registry ]; then cp -r /inputs/registry /work/cargo/registry; fi
+python3 -c 'import yaml; print("PyYAML", yaml.__version__)'
+for tool in git gcc cargo rustc cbindgen patch; do
+    "$tool" --version | head -1
+done
+id
+cat /etc/os-release | head -1
+python3 /inputs/repo/tests/focused-harness/run_harness.py /inputs/source /work/model > model.log 2>&1 || tail -20 model.log
+cat model.log | tail -3
+for variant in original candidate; do
+    for kind in unit debug; do
+        (
+            set +e
+            bash /inputs/build.sh "$kind" "$variant" > "$kind-$variant.log" 2>&1
+            status=$?
+            echo "$status" > "$kind-$variant.status"
+            echo "$kind-$variant build $status"
+            if [ "$status" -ne 0 ]; then tail -10 "$kind-$variant.log"; fi
+        ) &
+    done
+done
+wait
+bash /inputs/measure.sh original candidate
+
+/inputs/build.sh
+
+set -u
+repo=/inputs/repo
+work=/work
+build_2257() (
+    set -eo pipefail
+    kind=$1
+    variant=$2
+    tree="$work/$kind-$variant"
+    mkdir "$tree"
+    tar -xf /inputs/base.tar -C "$tree"
+    cd "$tree"
+    if [ "$kind" = unit ]; then
+        feature=--enable-unittests
+        patch --batch --fuzz=0 -p1 < "$repo/patches/0001-threshold-cleanup-regression.patch"
+        python3 - "$repo/tests/engine/concurrency.c" <<'PY'
+from pathlib import Path
+import sys
+
+source = Path("src/util-threshold-config.c")
+text = source.read_text()
+anchor = "#undef RF2257_REQUIRE"
+register = "void SCThresholdConfRegisterTests(void)\n{\n#ifdef UNITTESTS\n"
+if text.count(anchor) != 1 or text.count(register) != 1:
+    raise SystemExit("Unexpected test source. Check the version and regression patch.")
+fragment = Path(sys.argv[1]).read_text()
+text = text.replace(anchor, fragment + "\n" + anchor)
+name = "SCThresholdConfTestPhase3ConcurrentExpiry"
+source.write_text(text.replace(register, register + f'    UtRegisterTest("{name}", {name});\n'))
+PY
+    else
+        feature=--enable-debug
+    fi
+    if [ "$variant" = candidate ]; then
+        patch --batch --fuzz=0 -p1 < "$repo/patches/0002-threshold-retain-active-rate-actions.patch"
+    fi
+    export CC=gcc CXX=g++ LC_ALL=C TZ=UTC CARGO_BUILD_JOBS=4
+    export CFLAGS='-O1 -g -fno-omit-frame-pointer'
+    export CXXFLAGS="$CFLAGS"
+    sh ./autogen.sh
+    ./configure "$feature" --disable-gccmarch-native --disable-suricata-update \
+        --disable-python --prefix="$tree/local"
+    make -C rust -j4 V=1
+    mkdir -p rust/gen/htp
+    (cd rust && cbindgen --config cbindgen.toml --quiet --output gen/rust-bindings.h)
+    (cd rust/htp && cbindgen --config cbindgen.toml --quiet --output ../gen/htp/htp_rs.h)
+    (cd rust && cbindgen --config cbindgen.toml --quiet --verify --output gen/rust-bindings.h)
+    (cd rust/htp && cbindgen --config cbindgen.toml --quiet --verify --output ../gen/htp/htp_rs.h)
+    make -j4 V=1
+    ./src/suricata -V
+)
+
+build_2257 "$1" "$2"
+
+/inputs/release.sh
+
+set -eu
+mkdir -p /work/cargo
+for kind in unit debug; do
+    (
+        set +e
+        bash /inputs/build-release.sh "$kind" release > "$kind-release.log" 2>&1
+        status=$?
+        echo "$status" > "$kind-release.status"
+        echo "$kind-release build $status"
+        tail -10 "$kind-release.log"
+    ) &
+done
+wait
+bash /inputs/measure.sh release
+
+/inputs/build-release.sh
+
+set -u
+repo=/inputs/repo
+work=/work
+build_2257() (
+    set -eo pipefail
+    kind=$1
+    variant=$2
+    tree="$work/$kind-$variant"
+    mkdir "$tree"
+    tar --strip-components=1 -xzf /inputs/release.tar.gz -C "$tree"
+    ln -s /inputs/vendor "$tree/rust/vendor"
+    cd "$tree"
+    if [ "$kind" = unit ]; then
+        feature=--enable-unittests
+        patch --dry-run --batch --fuzz=0 -p1 < "$repo/patches/0001-threshold-cleanup-regression.patch" || echo "Original context check failed"
+        patch --dry-run --batch --fuzz=0 -p1 < /inputs/context.patch
+        patch --batch --fuzz=0 -p1 < /inputs/context.patch
+        python3 - "$repo/tests/engine/concurrency.c" <<'PY'
+from pathlib import Path
+import sys
+
+source = Path("src/util-threshold-config.c")
+text = source.read_text()
+anchor = "#undef RF2257_REQUIRE"
+register = "void SCThresholdConfRegisterTests(void)\n{\n#ifdef UNITTESTS\n"
+if text.count(anchor) != 1 or text.count(register) != 1:
+    raise SystemExit("Unexpected test source. Check the version and regression patch.")
+fragment = Path(sys.argv[1]).read_text()
+text = text.replace(anchor, fragment + "\n" + anchor)
+name = "SCThresholdConfTestPhase3ConcurrentExpiry"
+source.write_text(text.replace(register, register + f'    UtRegisterTest("{name}", {name});\n'))
+PY
+    else
+        feature=--enable-debug
+    fi
+    if [ "$variant" = candidate ]; then
+        patch --batch --fuzz=0 -p1 < "$repo/patches/0002-threshold-retain-active-rate-actions.patch"
+    fi
+    export CC=gcc CXX=g++ LC_ALL=C TZ=UTC CARGO_BUILD_JOBS=4
+    export CFLAGS='-O1 -g -fno-omit-frame-pointer'
+    export CXXFLAGS="$CFLAGS"
+    sh ./autogen.sh
+    ./configure "$feature" --disable-gccmarch-native --disable-suricata-update \
+        --disable-python --prefix="$tree/local"
+    make -C rust -j4 V=1
+    mkdir -p rust/gen/htp
+    (cd rust && cbindgen --config cbindgen.toml --quiet --output gen/rust-bindings.h)
+    (cd rust/htp && cbindgen --config cbindgen.toml --quiet --output ../gen/htp/htp_rs.h)
+    (cd rust && cbindgen --config cbindgen.toml --quiet --verify --output gen/rust-bindings.h)
+    (cd rust/htp && cbindgen --config cbindgen.toml --quiet --verify --output ../gen/htp/htp_rs.h)
+    make -j4 V=1
+    ./src/suricata -V
+)
+
+build_2257 "$1" "$2"
+
+/inputs/measure.sh
+
+#!/bin/bash
+set -u
+cd /work
+for variant in "$@"; do
+    if [ -x "/work/unit-$variant/src/suricata" ]; then
+        (
+            cd "/work/unit-$variant" || exit 1
+            ./src/suricata -V
+            for suite in regression existing concurrency upstream; do
+                case "$suite" in
+                    regression) selector='^SCThresholdConfTest2257' ;;
+                    existing) selector='^(SCThresholdConfTest(0[1-9]|1[0-9]|2[0-3])($| -)|ThresholdTest|DetectThreshold|DetectDetectionFilter)' ;;
+                    concurrency) selector='^SCThresholdConfTestPhase3ConcurrentExpiry$' ;;
+                    upstream) [ "$variant" = release ] || continue
+                        selector='^SCThresholdConfTest2[456]($| -)' ;;
+                esac
+                file="/work/$variant-$suite.txt"
+                ./src/suricata -u -U "$selector" > "$file" 2>&1
+                echo "[exit $?]" >> "$file"
+                echo "$variant-$suite"
+                tail -6 "$file"
+            done
+        )
+    fi
+done
+for i in $(seq 1 10); do
+    for variant in "$@"; do
+        tree="/work/debug-$variant"
+        if [ ! -x "$tree/src/suricata" ]; then continue; fi
+        (
+            cd "$tree" || exit 1
+            out="/work/replay/$variant-$i"
+            mkdir -p "$out"
+            if [ "$variant" = release ]; then
+                if [ "$i" = 1 ]; then
+                    python3 /inputs/verify/run.py --no-validation --skip-unix-socket -j 1 -v --testdir /inputs/repo/tests --outdir /work/version-check suricata-verify-2257 > /work/version-check.log 2>&1
+                    echo "[exit $?]" >> /work/version-check.log
+                fi
+                driver=/inputs/repo/tests/suricata-verify-2257/drive.py
+                python3 "$driver" "$tree/src/suricata" "$out" > "$out/driver.log" 2>&1
+                echo "[exit $?]" >> "$out/driver.log"
+                python3 "$driver" --check "$out" > "$out/check.log" 2>&1
+                echo "[exit $?]" >> "$out/check.log"
+                tail -1 "$out/check.log"
+            else
+                python3 /inputs/verify/run.py --no-validation --skip-unix-socket -j 1 -v --testdir /inputs/repo/tests --outdir "$out" suricata-verify-2257 > "$out/framework.log" 2>&1
+                echo "[exit $?]" >> "$out/framework.log"
+                tail -5 "$out/framework.log"
+            fi
+        )
+    done
+done
+
+Only the following context line changed when deriving /inputs/context.patch.
+
+--- 0001-threshold-cleanup-regression.patch
++++ context.patch
+@@ -1,7 +1,7 @@
+ --- a/src/util-threshold-config.c
+ +++ b/src/util-threshold-config.c
+ @@ -2573,6 +2573,276 @@
+-     ThresholdDestroy();
++     StatsThreadCleanup(&th_v);
+      PASS;
+  }
+ +/* GPL-2.0-only. Test fragment inserted inside UNITTESTS in

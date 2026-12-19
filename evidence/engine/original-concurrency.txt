@@ -1,0 +1,102 @@
+command=["./src/suricata", "-u", "-U", "^SCThresholdConfTestPhase3ConcurrentExpiry$"]
+cwd=.
+Test SCThresholdConfTestPhase3ConcurrentExpiry                    : Info: threshold-config: Threshold config parsed: 1 rule(s) found
+
+RF2257 event t=1000.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1001.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1002.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1003.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1004.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1005.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1006.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1007.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1008.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1009.000000 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=0 expected_alert=1
+
+RF2257 event t=1010.000000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001000 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001001 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001002 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001003 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001004 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001005 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001006 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001007 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001008 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001009 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001010 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001011 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001012 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001013 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001014 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001015 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001016 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001017 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001018 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001019 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001020 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001021 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001022 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001023 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001024 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001025 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001026 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001027 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001028 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001029 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001030 src=198.51.100.1 packet_action=2 drop=1 alerts=1 alert_action=2 rate_modified=1 expected_drop=1 expected_alert=1
+
+RF2257 event t=1016.001031 src=198.51.100.1 packet_action=0 drop=0 alerts=1 alert_action=1 rate_modified=0 expected_drop=1 expected_alert=1
+
+RF2257 FAIL line 2668: actual_drop == drop
+
+RF2257 phase3 cleanup_sweeps=64 removed=1 events_ok=0
+
+RF2257 FAIL line 2894: worker.removed == 0 && events_ok
+FAILED
+==== TEST RESULTS ====
+PASSED: 0
+FAILED: 1
+======================
+
+[exit 1]

@@ -1,0 +1,36 @@
+# Local checkouts and build products
+/upstream/
+/verify/
+/build/
+/work/
+/target/
+*.o
+*.a
+*.so
+*.dylib
+*.py[cod]
+__pycache__/
+.venv/
+
+# Run output and archives
+output/
+*.log
+*.tar
+*.tar.gz
+*.zip
+core
+core.*
+*.pcap
+*.pcapng
+!tests/suricata-verify-2257/activate.pcap
+!tests/suricata-verify-2257/clock.pcap
+!tests/suricata-verify-2257/probe.pcap
+!tests/suricata-verify-2257/input.pcap
+
+# Local configuration and private notes
+.env
+.env.*
+private/
+*.pem
+*.key
+.DS_Store

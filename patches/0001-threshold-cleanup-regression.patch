@@ -1,0 +1,303 @@
+--- a/src/util-threshold-config.c
++++ b/src/util-threshold-config.c
+@@ -2573,6 +2573,276 @@
+     ThresholdDestroy();
+     PASS;
+ }
++/* GPL-2.0-only. Test fragment inserted inside UNITTESTS in
++ * src/util-threshold-config.c of Suricata 8.0.6. Not a standalone harness.
++ * No sleeps, packet capture, external services, or Flow Manager scheduling.
++ * Fresh flowless TCP packets prevent an old packet/flow drop from masking loss
++ * of threshold state. Content forces packet inspection rather than IP-only.
++ * Cleanup uses explicit calls and deterministic packet timestamps. */
++
++#define RF2257_REQUIRE(expr)                                                                       \
++    do {                                                                                          \
++        if (!(expr)) {                                                                            \
++            printf("\nRF2257 FAIL line %d: %s\n", __LINE__, #expr);                                \
++            goto end;                                                                             \
++        }                                                                                         \
++    } while (0)
++
++typedef struct RF2257Fixture_ {
++    ThreadVars tv;
++    DetectEngineCtx *de_ctx;
++    DetectEngineThreadCtx *det_ctx;
++    bool thresholds_initialized;
++} RF2257Fixture;
++
++static void RF2257Destroy(RF2257Fixture *f)
++{
++    if (f->det_ctx != NULL)
++        DetectEngineThreadCtxDeinit(&f->tv, f->det_ctx);
++    if (f->de_ctx != NULL)
++        DetectEngineCtxFree(f->de_ctx);
++    if (f->thresholds_initialized)
++        ThresholdDestroy();
++}
++
++static int RF2257Init(RF2257Fixture *f, const char *config, const uint8_t type,
++        const uint8_t track, const uint32_t count, const uint32_t seconds,
++        const uint32_t timeout)
++{
++    int ok = 0;
++    RF2257_REQUIRE(g_ut_threshold_fp == NULL);
++    ThresholdInit();
++    f->thresholds_initialized = true;
++    f->de_ctx = DetectEngineCtxInit();
++    RF2257_REQUIRE(f->de_ctx != NULL);
++    f->de_ctx->flags |= DE_QUIET;
++    Signature *s = DetectEngineAppendSig(f->de_ctx,
++            "alert tcp any any -> any any (msg:\"2257 cleanup regression\"; "
++            "content:\"x\"; sid:1000004; rev:1;)");
++    RF2257_REQUIRE(s != NULL);
++    g_ut_threshold_fp = SCFmemopen((void *)config, strlen(config), "r");
++    RF2257_REQUIRE(g_ut_threshold_fp != NULL);
++    /* InitContext consumes/closes this FD, including its parse-error path. */
++    int config_result = SCThresholdConfInitContext(f->de_ctx);
++    g_ut_threshold_fp = NULL;
++    RF2257_REQUIRE(config_result == 0);
++    RF2257_REQUIRE(SigGroupBuild(f->de_ctx) == 0);
++    /* Config parsing may report success despite a rejected line. Assert the
++     * attached definition so that a missing filter cannot be a false control. */
++    RF2257_REQUIRE(s->sm_arrays[DETECT_SM_LIST_THRESHOLD] != NULL);
++    const DetectThresholdData *td =
++            (const DetectThresholdData *)s->sm_arrays[DETECT_SM_LIST_THRESHOLD]->ctx;
++    RF2257_REQUIRE(td != NULL);
++    RF2257_REQUIRE(td->type == type && td->track == track && td->count == count);
++    RF2257_REQUIRE(td->seconds == seconds);
++    if (type == TYPE_RATE) {
++        RF2257_REQUIRE(td->timeout == timeout && td->new_action == TH_ACTION_DROP);
++    }
++    RF2257_REQUIRE(DetectEngineThreadCtxInit(&f->tv, f->de_ctx,
++                           (void **)&f->det_ctx) == TM_ECODE_OK);
++    RF2257_REQUIRE(f->det_ctx != NULL);
++    ok = 1;
++end:
++    return ok;
++}
++
++static int RF2257Event(RF2257Fixture *f, const char *source, const uint32_t seconds,
++        const uint32_t usecs, const bool drop, const bool alert)
++{
++    int ok = 0;
++    Packet *p = UTHBuildPacketSrcDst((uint8_t *)"x", 1, IPPROTO_TCP,
++            source, "192.0.2.1");
++    RF2257_REQUIRE(p != NULL);
++    p->ts = SCTIME_ADD_USECS(SCTIME_FROM_SECS(seconds), usecs);
++    SigMatchSignatures(&f->tv, f->de_ctx, f->det_ctx, p);
++    const bool actual_drop = PacketTestAction(p, ACTION_DROP) != 0;
++    const uint32_t actual_alerts = PacketAlertCheck(p, 1000004);
++    const uint8_t alert_action = p->alerts.cnt ? p->alerts.alerts[0].action : 0;
++    const bool modified = p->alerts.cnt &&
++            (p->alerts.alerts[0].flags & PACKET_ALERT_FLAG_RATE_FILTER_MODIFIED);
++    printf("\nRF2257 event t=%u.%06u src=%s packet_action=%u drop=%u alerts=%u"
++           " alert_action=%u rate_modified=%u"
++           " expected_drop=%u expected_alert=%u\n",
++            seconds, usecs, source, p->action, actual_drop, actual_alerts,
++            alert_action, modified, drop, alert);
++    RF2257_REQUIRE(actual_drop == drop);
++    RF2257_REQUIRE(actual_alerts == (alert ? 1U : 0U));
++    RF2257_REQUIRE(p->alerts.cnt == (alert ? 1U : 0U));
++    if (alert) {
++        RF2257_REQUIRE(p->alerts.alerts[0].action == (drop ? ACTION_DROP : ACTION_ALERT));
++        RF2257_REQUIRE(((p->alerts.alerts[0].flags & PACKET_ALERT_FLAG_RATE_FILTER_MODIFIED)
++                               != 0) == drop);
++    }
++    if (drop)
++        RF2257_REQUIRE(p->drop_reason == PKT_DROP_REASON_RULES_THRESHOLD);
++    ok = 1;
++end:
++    UTHFreePacket(p);
++    return ok;
++}
++
++static uint32_t RF2257Expire(const uint32_t seconds, const uint32_t usecs)
++{
++    const uint32_t removed = ThresholdsExpire(
++            SCTIME_ADD_USECS(SCTIME_FROM_SECS(seconds), usecs));
++    printf("\nRF2257 cleanup t=%u.%06u removed=%u\n", seconds, usecs, removed);
++    return removed;
++}
++
++static int RF2257RateCase(const uint32_t seconds, const uint32_t timeout,
++        const bool cleanup, const char *track_name, const uint8_t track)
++{
++    int ok = 0;
++    RF2257Fixture f = { 0 };
++    char config[256];
++    const char *source = "198.51.100.1";
++    printf("\nRF2257 case count=10 seconds=%u timeout=%u cleanup=%u track=%s\n",
++            seconds, timeout, cleanup, track_name);
++    snprintf(config, sizeof(config),
++            "rate_filter gen_id 1, sig_id 1000004, track %s, count 10, "
++            "seconds %u, new_action drop, timeout %u\n", track_name, seconds, timeout);
++    RF2257_REQUIRE(RF2257Init(&f, config, TYPE_RATE, track, 10, seconds, timeout));
++    for (uint32_t i = 0; i < 11; i++) {
++        RF2257_REQUIRE(RF2257Event(&f, source, 1000 + i, 0, i == 10, true));
++    }
++    /* Equality at the count-window end is not expired, even on original. */
++    if (cleanup)
++        RF2257_REQUIRE(RF2257Expire(1000 + seconds, 0) == 0);
++    RF2257_REQUIRE(RF2257Event(&f, source, 1000 + seconds + 1, 0, true, true));
++    if (cleanup) {
++        const uint32_t removed = RF2257Expire(1000 + seconds + 1, 0);
++        /* Evaluate the post-cleanup packet BEFORE checking removed, so the
++         * original build records BOTH the removal and the resulting alert.
++         * Assertions remain identical for original and candidate. */
++        const int action_ok = RF2257Event(&f, source, 1000 + seconds + 1, 1000, true, true);
++        RF2257_REQUIRE(removed == 0 && action_ok);
++    } else {
++        RF2257_REQUIRE(RF2257Event(&f, source, 1000 + seconds + 1, 1000, true, true));
++    }
++    /* Preserve existing inclusive INTEGER-SECOND action timeout semantics.
++     * Action activation is 1010, and intermediate probes do not renew it. */
++    if (cleanup)
++        RF2257_REQUIRE(RF2257Expire(1010 + timeout, 0) == 0);
++    RF2257_REQUIRE(RF2257Event(&f, source, 1010 + timeout, 0, true, true));
++    if (cleanup)
++        RF2257_REQUIRE(RF2257Expire(1010 + timeout, 999999) == 0);
++    RF2257_REQUIRE(RF2257Event(&f, source, 1010 + timeout, 999999, true, true));
++    /* This branch must expire an ACTIVE entry without first clearing its
++     * activation timestamp via a packet. No-cleanup control uses evaluator. */
++    if (cleanup)
++        RF2257_REQUIRE(RF2257Expire(1011 + timeout, 0) == 1);
++    RF2257_REQUIRE(RF2257Event(&f, source, 1011 + timeout, 0, false, true));
++    ok = 1;
++end:
++    RF2257Destroy(&f);
++    return ok;
++}
++
++/* Every matrix member is separately registered: an original-version failure
++ * must not prevent later cases from running. Resources are freed on failure. */
++#define RF2257_CASE(name, seconds, timeout, cleanup, track_name, track)                              \
++    static int name(void)                                                                         \
++    {                                                                                             \
++        return RF2257RateCase(seconds, timeout, cleanup, track_name, track);                        \
++    }
++RF2257_CASE(SCThresholdConfTest2257Cleanup15_300, 15, 300, true, "by_src", TRACK_SRC)
++RF2257_CASE(SCThresholdConfTest2257Cleanup15_3000, 15, 3000, true, "by_src", TRACK_SRC)
++RF2257_CASE(SCThresholdConfTest2257Cleanup60_300, 60, 300, true, "by_src", TRACK_SRC)
++RF2257_CASE(SCThresholdConfTest2257Cleanup60_3000, 60, 3000, true, "by_src", TRACK_SRC)
++RF2257_CASE(SCThresholdConfTest2257Cleanup120_300, 120, 300, true, "by_src", TRACK_SRC)
++RF2257_CASE(SCThresholdConfTest2257Control15_300, 15, 300, false, "by_src", TRACK_SRC)
++RF2257_CASE(SCThresholdConfTest2257Control15_3000, 15, 3000, false, "by_src", TRACK_SRC)
++RF2257_CASE(SCThresholdConfTest2257Control60_300, 60, 300, false, "by_src", TRACK_SRC)
++RF2257_CASE(SCThresholdConfTest2257Control60_3000, 60, 3000, false, "by_src", TRACK_SRC)
++RF2257_CASE(SCThresholdConfTest2257Control120_300, 120, 300, false, "by_src", TRACK_SRC)
++RF2257_CASE(SCThresholdConfTest2257ByDst, 15, 300, true, "by_dst", TRACK_DST)
++RF2257_CASE(SCThresholdConfTest2257ByRule, 15, 300, true, "by_rule", TRACK_RULE)
++RF2257_CASE(SCThresholdConfTest2257ByBoth, 15, 300, true, "by_both", TRACK_BOTH)
++#undef RF2257_CASE
++
++static int SCThresholdConfTest2257CountWindow(void)
++{
++    int ok = 0;
++    RF2257Fixture f = { 0 };
++    const char *source = "198.51.100.1";
++    const char *config = "rate_filter gen_id 1, sig_id 1000004, track by_src, count 10, "
++                         "seconds 15, new_action drop, timeout 300\n";
++    RF2257_REQUIRE(RF2257Init(&f, config, TYPE_RATE, TRACK_SRC, 10, 15, 300));
++    for (uint32_t i = 0; i < 10; i++)
++        RF2257_REQUIRE(RF2257Event(&f, source, 1000 + i, 0, false, true));
++    /* An eleventh match OUTSIDE the original window starts a new count. */
++    for (uint32_t i = 0; i < 11; i++)
++        RF2257_REQUIRE(RF2257Event(&f, source, 1016 + i, 0, i == 10, true));
++    ok = 1;
++end:
++    RF2257Destroy(&f);
++    return ok;
++}
++
++static int SCThresholdConfTest2257CountEquality(void)
++{
++    int ok = 0;
++    RF2257Fixture f = { 0 };
++    const char *source = "198.51.100.1";
++    const char *config = "rate_filter gen_id 1, sig_id 1000004, track by_src, count 10, "
++                         "seconds 15, new_action drop, timeout 300\n";
++    RF2257_REQUIRE(RF2257Init(&f, config, TYPE_RATE, TRACK_SRC, 10, 15, 300));
++    for (uint32_t i = 0; i < 10; i++)
++        RF2257_REQUIRE(RF2257Event(&f, source, 1000 + i, 0, false, true));
++    RF2257_REQUIRE(RF2257Expire(1015, 0) == 0);
++    RF2257_REQUIRE(RF2257Event(&f, source, 1015, 0, true, true));
++    ok = 1;
++end:
++    RF2257Destroy(&f);
++    return ok;
++}
++
++static int SCThresholdConfTest2257NormalExpiry(void)
++{
++    int ok = 0;
++    RF2257Fixture f = { 0 };
++    const char *source = "198.51.100.1";
++    const char *config = "event_filter gen_id 1, sig_id 1000004, type threshold, "
++                         "track by_src, count 2, seconds 15\n";
++    RF2257_REQUIRE(RF2257Init(&f, config, TYPE_THRESHOLD, TRACK_SRC, 2, 15, 0));
++    RF2257_REQUIRE(RF2257Event(&f, source, 1000, 0, false, false));
++    RF2257_REQUIRE(RF2257Event(&f, source, 1001, 0, false, true));
++    RF2257_REQUIRE(RF2257Expire(1015, 0) == 0);
++    RF2257_REQUIRE(RF2257Expire(1016, 0) == 1);
++    RF2257_REQUIRE(RF2257Event(&f, source, 1016, 0, false, false));
++    RF2257_REQUIRE(RF2257Event(&f, source, 1017, 0, false, true));
++    ok = 1;
++end:
++    RF2257Destroy(&f);
++    return ok;
++}
++
++static int SCThresholdConfTest2257Sources(void)
++{
++    int ok = 0;
++    RF2257Fixture f = { 0 };
++    const char *source = "198.51.100.1";
++    const char *other = "198.51.100.2";
++    const char *config = "rate_filter gen_id 1, sig_id 1000004, track by_src, count 10, "
++                         "seconds 15, new_action drop, timeout 300\n";
++    RF2257_REQUIRE(RF2257Init(&f, config, TYPE_RATE, TRACK_SRC, 10, 15, 300));
++    for (uint32_t i = 0; i < 11; i++) {
++        RF2257_REQUIRE(RF2257Event(&f, source, 1000 + i, 0, i == 10, true));
++        if (i < 3)
++            RF2257_REQUIRE(RF2257Event(&f, other, 1000 + i, 0, false, true));
++    }
++    /* Other source's inactive entry expires, active source must survive. */
++    const uint32_t removed = RF2257Expire(1016, 0);
++    const int action_ok = RF2257Event(&f, source, 1016, 1000, true, true);
++    RF2257_REQUIRE(removed == 1 && action_ok);
++    RF2257_REQUIRE(RF2257Event(&f, other, 1016, 2000, false, true));
++    ok = 1;
++end:
++    RF2257Destroy(&f);
++    return ok;
++}
++#undef RF2257_REQUIRE
++
+ #endif /* UNITTESTS */
+ 
+ /**
+@@ -2581,6 +2851,23 @@
+ void SCThresholdConfRegisterTests(void)
+ {
+ #ifdef UNITTESTS
++    UtRegisterTest("SCThresholdConfTest2257Cleanup15_300", SCThresholdConfTest2257Cleanup15_300);
++    UtRegisterTest("SCThresholdConfTest2257Cleanup15_3000", SCThresholdConfTest2257Cleanup15_3000);
++    UtRegisterTest("SCThresholdConfTest2257Cleanup60_300", SCThresholdConfTest2257Cleanup60_300);
++    UtRegisterTest("SCThresholdConfTest2257Cleanup60_3000", SCThresholdConfTest2257Cleanup60_3000);
++    UtRegisterTest("SCThresholdConfTest2257Cleanup120_300", SCThresholdConfTest2257Cleanup120_300);
++    UtRegisterTest("SCThresholdConfTest2257Control15_300", SCThresholdConfTest2257Control15_300);
++    UtRegisterTest("SCThresholdConfTest2257Control15_3000", SCThresholdConfTest2257Control15_3000);
++    UtRegisterTest("SCThresholdConfTest2257Control60_300", SCThresholdConfTest2257Control60_300);
++    UtRegisterTest("SCThresholdConfTest2257Control60_3000", SCThresholdConfTest2257Control60_3000);
++    UtRegisterTest("SCThresholdConfTest2257Control120_300", SCThresholdConfTest2257Control120_300);
++    UtRegisterTest("SCThresholdConfTest2257ByDst", SCThresholdConfTest2257ByDst);
++    UtRegisterTest("SCThresholdConfTest2257ByRule", SCThresholdConfTest2257ByRule);
++    UtRegisterTest("SCThresholdConfTest2257ByBoth", SCThresholdConfTest2257ByBoth);
++    UtRegisterTest("SCThresholdConfTest2257CountWindow", SCThresholdConfTest2257CountWindow);
++    UtRegisterTest("SCThresholdConfTest2257CountEquality", SCThresholdConfTest2257CountEquality);
++    UtRegisterTest("SCThresholdConfTest2257NormalExpiry", SCThresholdConfTest2257NormalExpiry);
++    UtRegisterTest("SCThresholdConfTest2257Sources", SCThresholdConfTest2257Sources);
+     UtRegisterTest("SCThresholdConfTest01", SCThresholdConfTest01);
+     UtRegisterTest("SCThresholdConfTest02", SCThresholdConfTest02);
+     UtRegisterTest("SCThresholdConfTest03", SCThresholdConfTest03);
